@@ -68,21 +68,24 @@ export const startBackgroundLocationTracking = async () => {
       return;
     }
  
-    const alreadyStarted = await Location.hasStartedLocationUpdatesAsync(BACKGROUND_LOCATION_TASK);
-    
-    if (alreadyStarted) { 
-      return;
-    }
+    const isRegistered = await TaskManager.isTaskRegisteredAsync(BACKGROUND_LOCATION_TASK);
+
+      if (isRegistered) {
+        console.log("Background location tracking already active");
+        return;
+      }
 
     console.log("Step 4: calling startLocationUpdatesAsync");
     await Location.startLocationUpdatesAsync(BACKGROUND_LOCATION_TASK, {
       accuracy: Location.Accuracy.Balanced,
-      timeInterval: 30000,
+      timeInterval: 10*60000,
       distanceInterval: 0,
+      deferredUpdatesInterval: 30000,
       showsBackgroundLocationIndicator: true,
       foregroundService: {
         notificationTitle: "MDM Tracking Active",
         notificationBody: "Sending periodic compliance pings to your organization.",
+        notificationColor: "#10B981",
       },
     });
 

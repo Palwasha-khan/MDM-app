@@ -2,7 +2,7 @@ import { io } from "socket.io-client";
 import { SOCKET_URL } from "../utils/constants";
 
 export const socket = io(SOCKET_URL, {
-  transports: ["websocket"], // Forces WebSocket on React Native/Expo for stability
+  transports: ["polling","websocket"],  
   autoConnect: true,
 });
 
